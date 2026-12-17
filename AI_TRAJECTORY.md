@@ -1,0 +1,14 @@
+# AI Trajectory — PC-4190 (Non-Uniqueness of the Type II Four-Supergraviton Amplitude under Ten-Dimensional Mixed Massless and First-Massive Tree-Level Consistency)
+
+Date: 2026-12-17 UTC
+Model: GPT-6 series (xhigh)
+Full redacted session record: [`trace/session_trace.jsonl`](trace/session_trace.jsonl) (358 chronological events from `2026-12-17T21:49:38.180Z` to `2026-12-17T22:28:00.624Z` UTC, carrying original per-event millisecond UTC wall-clock timestamps recovered from local session logs)
+
+## Chronological Summary of Working Sessions
+
+1. **Rescaled satellite ansatz on critical Type IIB mixed $2 \to 2$ external states and $\mathrm{Spin}(9)$ Gegenbauer sign localization (`Stage 1`)**:
+   - Analyzed `PC-4190` (asking whether supplementing ten-dimensional maximal-supersymmetry four-point crossing, mass gap, $< s^2$ fixed-$t < 0$ Regge growth, and partial-wave positivity with common pole factorization and tree-level unitarity across all $2 \to 2$ amplitudes of the massless and first massive supermultiplets — at fixed Newton constant and first massive pole mass — uniquely forces the Type II four-supergraviton amplitude).
+   - Perturbed the Type IIB four-massless reduced scalar factor $V(s, t)$ by $+e \prod_{z=s,t,u} \Gamma(1 - z/q)/\Gamma(2 + z/q)$ ($s + t + u = 0$, large integer $q > 4$, $0 < e \le e_q$) while keeping every $2 \to 2$ amplitude with at least one external first-massive leg (`0001`, `0011`/`0101`, `0111`, `1111`) identically equal to Type IIB, and proved via $d = 10$ ($\lambda = 7/2$) Gegenbauer contour inversion (Appendix B, `(T1)–(T9)`) that all negative scalar partial waves of the level-$n$ satellite residue are confined to spins $J \le K \sqrt{n}\log n$ with explicit Gaussian decay bounds.
+2. **Full mixed pair-channel Gram lower bound, Schur-complement cubic preservation, and 5-theorem Lean 4.35.0 formalization (`Stage 2`)**:
+   - Derived a quantitative positive lower bound `(M1)–(M8)` (Appendix A) on the smallest eigenvalue of the joint Type IIB seed residue operator across the entire graded-symmetrized mixed pair space (`00`, `01`, `10`, `11`) for $\mathrm{Spin}(9)$ weights up to $\delta \sqrt{N}\log N$ using universal forward graviton dominance and noncommuting $\mathrm{Spin}(9)$ Gaussian heat-moment bounds (`MixedResidues.shiftedCasimir`, `gaussian`).
+   - Proved that choosing integer $q$ sufficiently large places the four-unit $\mathcal R^4$-shifted negative support inside `(M1)` uniformly across all levels $N = q n$, allowing a positive square-root modification of the massless cubic couplings (`MixedResidues.factorBlock`, `uniformRealization`, `preserveCubics`) plus finite orthogonal degeneracy for $e E_+$ that absorbs $e(E_+ - E_-)$ in `0000` while leaving all mixed and massive-leg residues (`0001`, `0011`, `0101`, `0111`, `1111`) strictly unchanged, verified by 5 Lean 4.35.0 theorems (`PC4190.lean`) and `verify_pc4190.py`.
